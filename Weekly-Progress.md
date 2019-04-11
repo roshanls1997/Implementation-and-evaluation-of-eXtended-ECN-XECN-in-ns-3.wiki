@@ -32,11 +32,4 @@ The output is
 we see that packets marked count by router n2 is same at both router as well as sender side i.e 545.
  
     
-```
-if (redTest == 3) // test like 1, but with bad params
-    {
-      Config::SetDefault ("ns3::RedQueueDisc::MaxTh", DoubleValue (10));
-      Config::SetDefault ("ns3::RedQueueDisc::QW", DoubleValue (0.003));
-    }
-```
 
