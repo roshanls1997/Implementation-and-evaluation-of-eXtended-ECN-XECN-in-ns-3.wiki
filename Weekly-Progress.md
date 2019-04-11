@@ -30,6 +30,22 @@ The output is
 ![output of runinng red-tests.cc with XECN](https://github.com/roshanls1997/Implementation-and-evaluation-of-eXtended-ECN-XECN-in-ns-3/blob/master/Screensot.png)
 
 we see that packets marked count by router n2 is same at both router as well as sender side i.e 545.
+
+## Week 3
+* We merged XECN with ECN.
+* The following changes were made:
+    + In [tcp-socket-base.h](https://github.com/roshanls1997/Implementation-and-evaluation-of-eXtended-ECN-XECN-in-ns-3/blob/master/internet/model/tcp-socket-base.h) <br/>
+      Added ExtendedEcn in enum <br/>
+   ```
+    typedef enum
+    {
+      NoEcn = 0,   //!< ECN is not enabled.
+      ClassicEcn,  //!< ECN functionality as described in RFC 3168.
+      ExtendedEcn
+    } EcnMode_t;
+    ```
+    + In tcp-socket-base.cc, we are checking the mode of ecn.<br/>
+      If the sender/receiver have **ecn mode as ClassicEcn** the the packet marked by the router will **not** be calculated at sender side. But when **ecn mode is ExtendedEcn** then the packet marked by the router will be calculated at sender side.
  
     
 
