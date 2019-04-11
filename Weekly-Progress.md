@@ -112,6 +112,18 @@ we see that packets marked count by router n2 is same at both router as well as 
         `Config::SetDefault ("ns3::RedQueueDisc::UseXEcn", BooleanValue (true));`<br/>
          to enable ExtendedEcn in [pie-example.cc](https://github.com/roshanls1997/Implementation-and-evaluation-of-eXtended-ECN-XECN-in-ns-3/blob/ad0d443eca1b6fa82362803a0c58bc80e43c864f/traffic-control/examples/pie-example.cc)
 
+    +  Network topology
+ 
+         ```
+            10Mb/s, 2ms                            10Mb/s, 4ms
+         n0--------------|                    |---------------n4
+                         |    1.5Mbps, 20ms   |
+                         n2------------------n3
+            10Mb/s, 3ms  |  QueueLimit = 100  |    10Mb/s, 5ms
+         n1--------------|                    |---------------n5
+ 
+        ```
+
 #### Output
 * When only Classic ECN is enabled. <br/>
 
