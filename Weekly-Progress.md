@@ -80,7 +80,7 @@ we see that packets marked count by router n2 is same at both router as well as 
             }
         ```
     + In function ReceivedAck()<br/>
-      When Ecn mode is Extended Ecn. And ACK received at sender side has ECE and CWR bit set then count_cc is increased by 1 at sender. <br/>
+      When Ecn mode is Extended Ecn. And ACK received at sender side has ECE and CWR bit set then count_cc is increased by 1 at sender side. <br/>
         ```
         if (ackNumber > oldHeadSequence && m_ecnMode == EcnMode_t::ExtendedEcn && (m_tcb->m_ecnState != TcpSocketState::ECN_DISABLED) && ((tcpHeader.GetFlags () & TcpHeader::ECE) && (tcpHeader.GetFlags () & TcpHeader::CWR)))
         {
